@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09130f">
+  <title>Uma faixa pra Wendy</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+    :root { color-scheme: dark; --acid:#b7f34a; --mint:#d8ff9c; --ink:#09130f; --glass:rgba(8,17,14,.76); }
+    * { box-sizing:border-box }
+    body { margin:0; min-height:100svh; color:#f1f5eb; font-family:Manrope,system-ui,sans-serif; background:#09130f url('viper-bg.png') center/cover fixed no-repeat; position:relative; }
+    body::before { content:""; position:fixed; inset:0; z-index:0; pointer-events:none; background:linear-gradient(115deg,rgba(3,12,9,.88),rgba(7,20,14,.63) 54%,rgba(4,12,10,.8)),radial-gradient(ellipse at 78% 48%,rgba(125,222,44,.2),transparent 45%); }
+    .grain { position:fixed; inset:0; z-index:2; pointer-events:none; opacity:.08; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E"); }
+    main { min-height:100svh; width:min(1100px,100%); margin:auto; padding:34px clamp(22px,6vw,76px) 28px; display:flex; flex-direction:column; position:relative; z-index:1; }
+    header { display:flex; align-items:center; justify-content:space-between; color:#cbd4c4; font:11px 'DM Mono',monospace; letter-spacing:.12em; text-transform:uppercase; }
+    .brand { display:flex; align-items:center; gap:10px; color:var(--acid); }
+    .sigil { width:20px; height:20px; border:1px solid var(--acid); border-radius:50%; display:grid; place-items:center; box-shadow:0 0 16px #a1f13c44; }
+    .sigil::after { content:""; width:5px; height:5px; border-radius:50%; background:var(--acid); }
+    .status { display:flex; align-items:center; gap:8px; }
+    .dot { width:6px; height:6px; border-radius:50%; background:var(--acid); box-shadow:0 0 10px var(--acid); }
+    .layout { flex:1; display:grid; grid-template-columns:1fr minmax(300px,410px); gap:50px; align-items:center; padding:70px 0 55px; }
+    .eyebrow { color:var(--acid); font:11px 'DM Mono',monospace; letter-spacing:.18em; text-transform:uppercase; display:flex; align-items:center; gap:12px; }
+    .eyebrow::before { content:""; height:1px; width:32px; background:var(--acid); }
+    h1 { font-size:clamp(48px,8vw,92px); line-height:.97; letter-spacing:-.075em; margin:22px 0 22px; font-weight:600; }
+    h1 span { color:var(--acid); }
+    .intro { color:#c8d1c4; font-size:16px; line-height:1.8; max-width:420px; }
+    .date { margin-top:36px; color:#96a293; font:11px 'DM Mono',monospace; letter-spacing:.1em; text-transform:uppercase; }
+    .card { padding:0; position:relative; }
+    h2 { font-size:clamp(24px,3vw,32px); line-height:1.15; letter-spacing:-.04em; margin:0 0 7px; }
+    .note { position:fixed; z-index:3; right:calc(18px + env(safe-area-inset-right)); bottom:calc(14px + env(safe-area-inset-bottom)); max-width:190px; margin:0; color:#d6e0d0c9; font-size:11px; line-height:1.5; text-align:right; }
+    .player { display:grid; grid-template-columns:46px minmax(0,1fr); align-items:center; gap:12px; }
+    .play { width:46px; height:46px; border:1px solid var(--acid); border-radius:50%; background:var(--acid); color:#13200c; display:grid; place-items:center; font-size:16px; cursor:pointer; transition:.2s; }
+    .play:hover { box-shadow:0 0 24px #b7f34a70; transform:scale(1.04); }
+    .play:disabled { opacity:.45; cursor:default; transform:none; }
+    .timeline { display:grid; grid-template-columns:30px minmax(0,1fr) 30px; align-items:center; gap:7px; color:#9eab98; font:9px 'DM Mono',monospace; }
+    .timeline input { width:100%; height:3px; margin:0; appearance:none; background:linear-gradient(90deg,var(--acid) 0%,#61705a 0%); border-radius:8px; cursor:pointer; }
+    .timeline input::-webkit-slider-thumb { appearance:none; width:10px; height:10px; border-radius:50%; background:var(--acid); box-shadow:0 0 10px #b7f34a88; }
+    .timeline input::-moz-range-thumb { width:10px; height:10px; border:0; border-radius:50%; background:var(--acid); box-shadow:0 0 10px #b7f34a88; }
+    footer { display:flex; justify-content:space-between; color:#849080; font:10px 'DM Mono',monospace; letter-spacing:.08em; text-transform:uppercase; }
+    footer span:last-child { color:#b1c1a7; }
+    @media(max-width:760px) {
+      body { min-height:100dvh; background-attachment:scroll; background-position:center 35%; }
+      main { min-height:100dvh; padding:calc(20px + env(safe-area-inset-top)) 21px calc(18px + env(safe-area-inset-bottom)); }
+      header { gap:12px; font-size:9px; letter-spacing:.08em; }
+      .status { white-space:nowrap; font-size:8px; }
+      .layout { grid-template-columns:1fr; gap:28px; padding:48px 0 32px; }
+      .eyebrow { font-size:9px; }
+      h1 { font-size:clamp(52px,15vw,76px); margin:17px 0 14px; }
+      .intro { font-size:14px; line-height:1.7; max-width:36ch; }
+      .date { margin-top:22px; font-size:9px; }
+      h2 { font-size:25px; }
+      .note { right:calc(14px + env(safe-area-inset-right)); bottom:calc(12px + env(safe-area-inset-bottom)); max-width:160px; font-size:10px; }
+      footer { gap:10px; flex-wrap:wrap; font-size:8px; }
+    }
+    @media(max-width:380px) {
+      main { padding-left:17px; padding-right:17px; }
+      header { align-items:flex-start; }
+      .brand { gap:7px; }
+      .status { font-size:7px; }
+      .layout { padding-top:37px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <main>
+    <header><div class="brand"><span class="sigil" aria-hidden="true"></span> UM CANTINHO PRA WENDY</div><div class="status"><span class="dot"></span> SÓ SEU ♡</div></header>
+    <section class="layout">
+      <div>
+        <p class="intro">Queria ter um jeito de te lembrar, de vez em quando, o quanto gosto de você. Então fiz esse cantinho: tem Frank Sinatra e NJZ na mesma playlist...</p>
+      </div>
+      <article class="card" aria-label="Música de hoje">
+        <h2 id="song-title">Ainda vou escolher</h2>
+        <div class="note" id="note">Verdade linda, concordo.</div>
+        <div class="player">
+          <button class="play" id="play" aria-label="Tocar música de hoje" disabled>▶</button>
+          <div class="timeline"><span id="elapsed">0:00</span><input id="progress" type="range" min="0" max="1000" value="0" aria-label="Progresso da música" disabled><span id="duration">0:00</span></div>
+        </div>
+        <audio id="audio" preload="none"></audio>
+      </article>
+    </section>
+    <footer><span>FIZ COM CARINHO, PRA VOCÊ</span><span>COM AMOR, FELIPE ♡</span></footer>
+  </main>
+  <script src="songs.js"></script>
+  <script>
+    // A mesma data sempre escolhe a mesma faixa, usando o calendário local.
+    const now = new Date();
+    const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+    const song = window.WENDY_SONGS[((day % window.WENDY_SONGS.length) + window.WENDY_SONGS.length) % window.WENDY_SONGS.length];
+    const audio = document.querySelector('#audio');
+    const playButton = document.querySelector('#play');
+    document.querySelector('#song-title').textContent = song.title;
+    audio.src = song.file;
+    const progress = document.querySelector('#progress');
+    const elapsed = document.querySelector('#elapsed');
+    const duration = document.querySelector('#duration');
+    const formatTime = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+    playButton.disabled = false;
+    playButton.addEventListener('click', async () => {
+      if (audio.paused) {
+        try { await audio.play(); }
+        catch { playButton.setAttribute('aria-label', 'Não foi possível tocar; abra a música pelo link'); }
+      } else audio.pause();
+    });
+    audio.addEventListener('play', () => { playButton.textContent = 'Ⅱ'; playButton.setAttribute('aria-label', 'Pausar música de hoje'); });
+    audio.addEventListener('pause', () => { playButton.textContent = '▶'; playButton.setAttribute('aria-label', 'Tocar música de hoje'); });
+    audio.addEventListener('ended', () => { playButton.textContent = '▶'; playButton.setAttribute('aria-label', 'Tocar música de hoje'); });
+    audio.addEventListener('loadedmetadata', () => { duration.textContent = formatTime(audio.duration); progress.disabled = false; });
+    audio.addEventListener('timeupdate', () => {
+      elapsed.textContent = formatTime(audio.currentTime);
+      if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        progress.value = Math.round(audio.currentTime / audio.duration * 1000);
+        progress.style.background = `linear-gradient(90deg,var(--acid) ${progress.value / 10}%,#61705a ${progress.value / 10}%)`;
+      }
+    });
+    progress.addEventListener('input', () => {
+      if (Number.isFinite(audio.duration)) audio.currentTime = Number(progress.value) / 1000 * audio.duration;
+    });
+  </script>
+</body>
+</html>
