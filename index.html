@@ -40,7 +40,7 @@
     footer { display:flex; justify-content:space-between; color:#849080; font:10px 'DM Mono',monospace; letter-spacing:.08em; text-transform:uppercase; }
     footer span:last-child { color:#b1c1a7; }
     @media(max-width:760px) {
-      body { min-height:100dvh; background-attachment:scroll; background-position:center 35%; }
+      body { min-height:100dvh; background-attachment:scroll; background-position:center bottom; background-size:100% auto; }
       main { min-height:100dvh; padding:calc(20px + env(safe-area-inset-top)) 21px calc(18px + env(safe-area-inset-bottom)); }
       header { gap:12px; font-size:9px; letter-spacing:.08em; }
       .status { white-space:nowrap; font-size:8px; }
@@ -50,7 +50,7 @@
       .intro { font-size:14px; line-height:1.7; max-width:36ch; }
       .date { margin-top:22px; font-size:9px; }
       h2 { font-size:25px; }
-      .note { right:calc(14px + env(safe-area-inset-right)); bottom:calc(12px + env(safe-area-inset-bottom)); max-width:160px; font-size:10px; }
+      .note { position:static; max-width:none; margin:0 0 16px; font-size:10px; text-align:left; }
       footer { gap:10px; flex-wrap:wrap; font-size:8px; }
     }
     @media(max-width:380px) {
