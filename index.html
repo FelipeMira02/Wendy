@@ -27,6 +27,14 @@
     h1 { font-size:clamp(48px,8vw,92px); line-height:.97; letter-spacing:-.075em; margin:22px 0 22px; font-weight:600; }
     h1 span { color:var(--acid); }
     .intro { color:#c8d1c4; font-size:16px; line-height:1.8; max-width:420px; }
+    .ascii-art-wrap { position:relative; width:min(100%,340px); height:245px; margin:10px 0 0; overflow:hidden; }
+    .ascii-art { display:block; width:100%; height:100%; }
+    .ascii-heart { position:absolute; left:50%; top:68%; color:#ff557b; font:30px/1 Manrope,system-ui,sans-serif; transform:translate(-50%,-50%); text-shadow:0 0 18px #ff477a; animation:heart-beat 1.25s ease-in-out infinite; pointer-events:none; }
+    .ascii-art-wrap::before,.ascii-art-wrap::after { position:absolute; color:#d6ff9c; font-size:13px; text-shadow:0 0 12px #b7f34a; animation:twinkle 1.8s ease-in-out infinite alternate; pointer-events:none; }
+    .ascii-art-wrap::before { content:"✦"; top:16%; left:12%; }
+    .ascii-art-wrap::after { content:"✧"; top:34%; right:10%; animation-delay:.7s; }
+    @keyframes heart-beat { 0%,100% { scale:1; } 18% { scale:1.2; } 34% { scale:1; } 52% { scale:1.12; } }
+    @keyframes twinkle { from { opacity:.35; transform:scale(.75); } to { opacity:1; transform:scale(1.15); } }
     .date { margin-top:36px; color:#96a293; font:11px 'DM Mono',monospace; letter-spacing:.1em; text-transform:uppercase; }
     .card { padding:0; position:relative; }
     h2 { font-size:clamp(24px,3vw,32px); line-height:1.15; letter-spacing:-.04em; margin:0 0 7px; }
@@ -50,6 +58,7 @@
       .eyebrow { font-size:9px; }
       h1 { font-size:clamp(52px,15vw,76px); margin:17px 0 14px; }
       .intro { font-size:14px; line-height:1.7; max-width:36ch; }
+      .ascii-art-wrap { width:min(100%,360px); height:225px; margin:8px auto 0; }
       .date { margin-top:22px; font-size:9px; }
       h2 { font-size:25px; }
       .note { font-size:9px; }
@@ -62,6 +71,7 @@
       .status { font-size:7px; }
       .layout { padding-top:37px; }
     }
+    @media(prefers-reduced-motion:reduce) { .ascii-heart,.ascii-art-wrap::before,.ascii-art-wrap::after { animation:none; } }
   </style>
 </head>
 <body>
@@ -71,6 +81,10 @@
     <section class="layout">
       <div>
         <p class="intro">Oi moça, só pra te lembrar que seu sorriso é lindo e eu amo ele ♡</p>
+        <div class="ascii-art-wrap">
+          <canvas class="ascii-art" id="ascii-cat" role="img" aria-label="Gatinho em arte ASCII abraçando um coração"></canvas>
+          <span class="ascii-heart" aria-hidden="true">♥</span>
+        </div>
       </div>
       <article class="card" aria-label="Música de hoje">
         <h2 id="song-title">Ainda vou escolher</h2>
@@ -85,6 +99,65 @@
   </main>
   <script src="songs.js"></script>
   <script>
+    // Converte o desenho vetorial em caracteres para criar o efeito de arte ASCII.
+    const asciiCanvas = document.querySelector('#ascii-cat');
+    const asciiContext = asciiCanvas.getContext('2d');
+    const asciiSource = new Image();
+    asciiSource.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+        <defs>
+          <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4e7e4"/><stop offset="1" stop-color="#a99aa4"/></linearGradient>
+          <linearGradient id="heart" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff88a0"/><stop offset="1" stop-color="#e83262"/></linearGradient>
+        </defs>
+        <path d="M137 414c-42 34-40 106 8 142 47 36 105 16 145-21 40 37 98 57 145 21 48-36 50-108 8-142-39-31-93-18-153 10-60-28-114-41-153-10Z" fill="url(#fur)" stroke="#f5e9e8" stroke-width="9"/>
+        <path d="m142 169 17-111 99 76m100 0 99-76 17 111c13 111-43 178-166 178s-179-67-166-178Z" fill="url(#fur)" stroke="#f5e9e8" stroke-width="10" stroke-linejoin="round"/>
+        <path d="m176 142 1-49 46 36m201 0 46-36 1 49" fill="#e88caa" opacity=".85"/>
+        <path d="M215 178c22-22 49-19 62 4-14 28-42 34-62-4Zm170 0c-22-22-49-19-62 4 14 28 42 34 62-4Z" fill="#22202b"/>
+        <ellipse cx="228" cy="174" rx="7" ry="10" fill="#fff"/><ellipse cx="372" cy="174" rx="7" ry="10" fill="#fff"/>
+        <path d="m282 218 18-12 18 12-18 16Z" fill="#e66b87"/><path d="M300 234c-10 13-23 12-28 3m28-3c10 13 23 12 28 3" fill="none" stroke="#53414a" stroke-width="6" stroke-linecap="round"/>
+        <path d="M187 225 95 209m96 40-103 6m108 27-92 29m319-86 92-16m-96 40 103 6m-108 27 92 29" fill="none" stroke="#e9dcdf" stroke-width="5" stroke-linecap="round"/>
+        <path d="M170 383c40-40 94-37 130 13m130-13c-40-40-94-37-130 13" fill="none" stroke="#f4e8e6" stroke-width="24" stroke-linecap="round"/>
+        <path d="M300 469c-34-29-99-67-99-111 0-42 53-58 99-8 46-50 99-34 99 8 0 44-65 82-99 111Z" fill="url(#heart)" stroke="#ffd2dc" stroke-width="8" stroke-linejoin="round"/>
+        <path d="M234 384c7-15 19-21 33-19" fill="none" stroke="#fff0f3" stroke-width="8" stroke-linecap="round"/>
+        <path d="M91 124h26m-13-13v26m393 35h21m-10-11v22M99 333h18m-9-9v18m390 48h22m-11-11v22" stroke="#d8ff9c" stroke-width="5" stroke-linecap="round"/>
+      </svg>`);
+    const asciiBuffer = document.createElement('canvas');
+    const asciiBufferContext = asciiBuffer.getContext('2d', { willReadFrequently:true });
+    const renderAsciiCat = () => {
+      const bounds = asciiCanvas.getBoundingClientRect();
+      if (!bounds.width || !bounds.height || !asciiSource.complete || !asciiSource.naturalWidth) return;
+      const columns = Math.max(36, Math.floor(bounds.width / 5.8));
+      const rows = Math.max(18, Math.floor(bounds.height / 10));
+      asciiBuffer.width = columns; asciiBuffer.height = rows;
+      asciiBufferContext.clearRect(0, 0, columns, rows);
+      asciiBufferContext.drawImage(asciiSource, 0, 0, columns, rows);
+      const pixels = asciiBufferContext.getImageData(0, 0, columns, rows).data;
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      asciiCanvas.width = Math.round(bounds.width * ratio);
+      asciiCanvas.height = Math.round(bounds.height * ratio);
+      asciiContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+      asciiContext.clearRect(0, 0, bounds.width, bounds.height);
+      const cellWidth = bounds.width / columns, cellHeight = bounds.height / rows;
+      asciiContext.font = `${Math.max(8, cellHeight * .8)}px monospace`;
+      asciiContext.textBaseline = 'middle';
+      const characters = '@%#*+=-:. ';
+      const pulse = .82 + Math.sin(Date.now() / 240) * .18;
+      for (let row = 0; row < rows; row++) for (let column = 0; column < columns; column++) {
+        const offset = (row * columns + column) * 4;
+        const alpha = pixels[offset + 3] / 255;
+        if (alpha < .12) continue;
+        const red = pixels[offset], green = pixels[offset + 1], blue = pixels[offset + 2];
+        const light = (red * .299 + green * .587 + blue * .114) / 255;
+        const index = Math.max(0, Math.min(characters.length - 1, Math.round((1 - light) * (characters.length - 1))));
+        const isPink = red > green * 1.18 && red > blue * 1.08;
+        asciiContext.fillStyle = isPink ? `rgba(255,${Math.round(95 * pulse)},${Math.round(135 * pulse)},${alpha})` : `rgba(225,232,225,${alpha})`;
+        asciiContext.fillText(characters[index], column * cellWidth, row * cellHeight + cellHeight / 2);
+      }
+    };
+    asciiSource.onload = renderAsciiCat;
+    new ResizeObserver(renderAsciiCat).observe(asciiCanvas);
+    window.setInterval(renderAsciiCat, 120);
+
     // A mesma data sempre escolhe a mesma faixa, usando o calendário local.
     const now = new Date();
     const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
